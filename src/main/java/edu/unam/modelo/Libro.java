@@ -56,6 +56,23 @@ public class Libro {
         this.idioma = idioma;
     }
 
+    public static void validarDatos(String id, String titulo, String editorial, String autores,
+                                    String categoria, String isbn, String idioma) {
+        requerido(id, "id");
+        requerido(titulo, "título");
+        requerido(editorial, "editorial");
+        requerido(autores, "autor(es)");
+        requerido(categoria, "categoría temática");
+        requerido(isbn, "ISBN");
+        requerido(idioma, "idioma");
+    }
+
+    private static void requerido(String valor, String campo) {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new IllegalArgumentException("El campo " + campo + " es obligatorio.");
+        }
+    }
+
     public String getId() {
         return id;
     }

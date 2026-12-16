@@ -133,7 +133,7 @@ class ServicioTest {
 
         servicio.editarLibro("L1", "Título editado", "Editorial", "Autor", "Categoría",
                 "ISBN-X", "Español");
-        assertEquals("Título editado", servicio.buscarLibro("L1").getTitulo());
+        assertEquals("Título Editado", servicio.buscarLibro("L1").getTitulo());
         assertThrows(IllegalArgumentException.class, () -> servicio.eliminarLibro("L1"));
 
         servicio.eliminarCopia("C1");
@@ -413,6 +413,29 @@ class ServicioTest {
 
         servicio.tomarCopia("C1", "u1");
         assertTrue(servicio.listarCopiasDisponiblesParaPrestamo().isEmpty());
+    }
+
+    @Test
+    void normalizaFormatoDeTextosAlRegistrarYEditar() {
+        Miembro miembro = servicio.agregarMiembro("u1", "clave123", "mariBeL", "pérez",
+                TipoMiembro.USUARIO, EstadoMiembro.ALTA);
+        assertEquals("Maribel", miembro.getNombre());
+        assertEquals("Pérez", miembro.getApellido());
+
+        servicio.agregarRack("R1", "  estantería   A ");
+        assertEquals("Estantería A", servicio.listarRacks().get(0).getDescripcion());
+
+        Libro libro = servicio.agregarLibro("L1", "cien AÑOS de soledad", "sudamericana",
+                "gabriel GARCÍA márquez", "NOVELA", "ISBN-1", "español");
+        assertEquals("Cien Años de Soledad", libro.getTitulo());
+        assertEquals("Sudamericana", libro.getEditorial());
+        assertEquals("Gabriel García Márquez", libro.getAutores());
+        assertEquals("Novela", libro.getCategoria());
+        assertEquals("Español", libro.getIdioma());
+
+        servicio.editarMiembro("u1", "clave123", "juan   carlos", "gómez", EstadoMiembro.ALTA);
+        assertEquals("Juan Carlos", servicio.buscarMiembro("u1").getNombre());
+        assertEquals("Gómez", servicio.buscarMiembro("u1").getApellido());
     }
 
     @Test

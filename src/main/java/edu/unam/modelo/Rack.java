@@ -27,6 +27,15 @@ public class Rack {
         this.descripcion = descripcion;
     }
 
+    public static void validarDatos(String id, String descripcion) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("El campo id es obligatorio.");
+        }
+        if (descripcion == null || descripcion.trim().isEmpty()) {
+            throw new IllegalArgumentException("El campo descripción es obligatorio.");
+        }
+    }
+
     public String getId() {
         return id;
     }

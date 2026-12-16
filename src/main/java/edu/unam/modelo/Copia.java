@@ -51,6 +51,38 @@ public class Copia {
         this.estado = EstadoCopia.DISPONIBLE;
     }
 
+    public static void validarDatos(String id, Libro libro, Rack rack, double precio,
+                                    TipoCopia tipo, EstadoCopia estado) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("El campo id es obligatorio.");
+        }
+        if (libro == null) {
+            throw new IllegalArgumentException("No existe el libro indicado.");
+        }
+        if (rack == null) {
+            throw new IllegalArgumentException("No existe el rack indicado.");
+        }
+        if (Double.isNaN(precio) || Double.isInfinite(precio) || precio <= 0) {
+            throw new IllegalArgumentException("El precio estimado debe ser mayor que cero.");
+        }
+        if (tipo == null) {
+            throw new IllegalArgumentException("El tipo de copia es obligatorio.");
+        }
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado de la copia es obligatorio.");
+        }
+    }
+
+    public static void validarEstadoEditable(EstadoCopia estado) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado de la copia es obligatorio.");
+        }
+        if (estado == EstadoCopia.PRESTADA) {
+            throw new IllegalArgumentException(
+                    "El estado Prestada se asigna automáticamente al registrar un préstamo.");
+        }
+    }
+
     public String getId() {
         return id;
     }

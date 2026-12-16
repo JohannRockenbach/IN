@@ -51,6 +51,23 @@ public class Prestamo {
         this.fechaVencimiento = fechaVencimiento;
     }
 
+    public static void validarDatos(Usuario usuario, Copia copia,
+                                    LocalDate fechaPrestamo, LocalDate fechaVencimiento) {
+        if (usuario == null) {
+            throw new IllegalArgumentException("El usuario del préstamo es obligatorio.");
+        }
+        if (copia == null) {
+            throw new IllegalArgumentException("La copia del préstamo es obligatoria.");
+        }
+        if (fechaPrestamo == null || fechaVencimiento == null) {
+            throw new IllegalArgumentException("Las fechas del préstamo son obligatorias.");
+        }
+        if (!fechaVencimiento.isAfter(fechaPrestamo)) {
+            throw new IllegalArgumentException(
+                    "La fecha de vencimiento debe ser posterior a la fecha de préstamo.");
+        }
+    }
+
     public Long getId() {
         return id;
     }

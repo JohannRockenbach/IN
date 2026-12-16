@@ -29,7 +29,7 @@ se crea automáticamente en la carpeta del proyecto y, si está vacía, se carga
 datos de demostración (ver credenciales abajo). Para reiniciar desde cero, borrar
 `biblioteca.db` y volver a ejecutar.
 
-Pruebas automatizadas (23 tests de reglas de negocio, regresión y persistencia):
+Pruebas automatizadas (31 tests de reglas de negocio, modelo, formato y persistencia):
 
 ```bash
 mvn test
@@ -63,6 +63,12 @@ y una `ELECTRONICO`).
 - **Multas** (bibliotecario): consulta de todas las multas generadas.
 
 ## Validaciones implementadas
+
+Las validaciones de campos (`validarDatos`) están en las clases del modelo y el
+formato global de escritura normaliza espacios, mayúsculas y conectores antes de
+guardar (por ejemplo `mariBeL` → `Maribel`, `cien AÑOS de soledad` →
+`Cien Años de Soledad`). Las reglas que requieren consultar datos (unicidad,
+límites, préstamos vencidos) se coordinan desde `Servicio`.
 
 - **Ingreso**: id y clave obligatorios; se valida existencia del miembro y
   coincidencia de clave. Roles usuario y bibliotecario.
@@ -126,8 +132,10 @@ src/main/java/edu/unam/
     ├── VistaBusquedaLibros.java, VistaMisPrestamos.java, VistaPrestamos.java
     ├── VistaMultas.java
     └── VistaLibros.java, VistaCopias.java, VistaRacks.java, VistaMiembros.java
-src/test/java/edu/unam/servicios/ServicioTest.java   # 19 tests JUnit 5
+src/test/java/edu/unam/servicios/ServicioTest.java   # 20 tests JUnit 5
 src/test/java/edu/unam/servicios/BibliotecaRegresionTest.java # 4 tests de regresión
+src/test/java/edu/unam/modelo/FormatoTextoTest.java # 3 tests de formato
+src/test/java/edu/unam/modelo/ValidacionesModeloTest.java # 4 tests de validaciones del modelo
 docs/diagrama-clases.md, docs/diagrama-clases.puml, docs/diagrama-clases.png
 ```
 

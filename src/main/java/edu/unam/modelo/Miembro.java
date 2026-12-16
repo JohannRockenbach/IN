@@ -48,6 +48,25 @@ public abstract class Miembro {
         this.estado = estado == null ? EstadoMiembro.ALTA : estado;
     }
 
+    public static void validarDatos(String id, String clave, String nombre, String apellido) {
+        requerido(id, "id");
+        requerido(clave, "clave");
+        requerido(nombre, "nombre");
+        requerido(apellido, "apellido");
+    }
+
+    public static void validarEstado(EstadoMiembro estado) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado del miembro es obligatorio.");
+        }
+    }
+
+    private static void requerido(String valor, String campo) {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new IllegalArgumentException("El campo " + campo + " es obligatorio.");
+        }
+    }
+
     public String getId() {
         return id;
     }

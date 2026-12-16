@@ -12,6 +12,7 @@ import edu.unam.modelo.Bibliotecario;
 import edu.unam.modelo.Copia;
 import edu.unam.modelo.EstadoCopia;
 import edu.unam.modelo.EstadoMiembro;
+import edu.unam.modelo.FormatoTexto;
 import edu.unam.modelo.Libro;
 import edu.unam.modelo.Miembro;
 import edu.unam.modelo.Multa;
@@ -98,13 +99,20 @@ public class Servicio {
 
     public Libro agregarLibro(String id, String titulo, String editorial, String autores,
                               String categoria, String isbn, String idioma) {
-        String idLimpio = requerido(id, "id");
-        validarDatosLibro(titulo, editorial, autores, categoria, isbn, idioma);
+        String idLimpio = id == null ? "" : id.trim();
+        String tituloLimpio = FormatoTexto.formatear(titulo);
+        String editorialLimpia = FormatoTexto.formatear(editorial);
+        String autoresLimpios = FormatoTexto.formatear(autores);
+        String categoriaLimpia = FormatoTexto.formatear(categoria);
+        String isbnLimpio = isbn == null ? "" : isbn.trim();
+        String idiomaLimpio = FormatoTexto.formatear(idioma);
+        Libro.validarDatos(idLimpio, tituloLimpio, editorialLimpia, autoresLimpios,
+                categoriaLimpia, isbnLimpio, idiomaLimpio);
         if (repositorio.buscar(Libro.class, idLimpio) != null) {
             throw new IllegalArgumentException("Ya existe un libro con ese id.");
         }
-        Libro libro = new Libro(idLimpio, titulo.trim(), editorial.trim(), autores.trim(),
-                categoria.trim(), isbn.trim(), idioma.trim());
+        Libro libro = new Libro(idLimpio, tituloLimpio, editorialLimpia, autoresLimpios,
+                categoriaLimpia, isbnLimpio, idiomaLimpio);
         return ejecutarEnTransaccion(() -> {
             repositorio.insertar(libro);
             return libro;
@@ -113,19 +121,26 @@ public class Servicio {
 
     public void editarLibro(String id, String titulo, String editorial, String autores,
                             String categoria, String isbn, String idioma) {
-        String idLimpio = requerido(id, "id");
-        validarDatosLibro(titulo, editorial, autores, categoria, isbn, idioma);
+        String idLimpio = id == null ? "" : id.trim();
+        String tituloLimpio = FormatoTexto.formatear(titulo);
+        String editorialLimpia = FormatoTexto.formatear(editorial);
+        String autoresLimpios = FormatoTexto.formatear(autores);
+        String categoriaLimpia = FormatoTexto.formatear(categoria);
+        String isbnLimpio = isbn == null ? "" : isbn.trim();
+        String idiomaLimpio = FormatoTexto.formatear(idioma);
+        Libro.validarDatos(idLimpio, tituloLimpio, editorialLimpia, autoresLimpios,
+                categoriaLimpia, isbnLimpio, idiomaLimpio);
         ejecutarEnTransaccion(() -> {
             Libro libro = repositorio.buscar(Libro.class, idLimpio);
             if (libro == null) {
                 throw new IllegalArgumentException("No existe el libro indicado.");
             }
-            libro.setTitulo(titulo.trim());
-            libro.setEditorial(editorial.trim());
-            libro.setAutores(autores.trim());
-            libro.setCategoria(categoria.trim());
-            libro.setIsbn(isbn.trim());
-            libro.setIdioma(idioma.trim());
+            libro.setTitulo(tituloLimpio);
+            libro.setEditorial(editorialLimpia);
+            libro.setAutores(autoresLimpios);
+            libro.setCategoria(categoriaLimpia);
+            libro.setIsbn(isbnLimpio);
+            libro.setIdioma(idiomaLimpio);
             repositorio.modificar(libro);
         });
     }
@@ -145,16 +160,6 @@ public class Servicio {
         });
     }
 
-    private void validarDatosLibro(String titulo, String editorial, String autores,
-                                   String categoria, String isbn, String idioma) {
-        requerido(titulo, "título");
-        requerido(editorial, "editorial");
-        requerido(autores, "autor(es)");
-        requerido(categoria, "categoría temática");
-        requerido(isbn, "ISBN");
-        requerido(idioma, "idioma");
-    }
-
     // ------------------------------------------------------------------
     // Racks
     // ------------------------------------------------------------------
@@ -164,8 +169,9 @@ public class Servicio {
     }
 
     public Rack agregarRack(String id, String descripcion) {
-        String idLimpio = requerido(id, "id");
-        String descripcionLimpia = requerido(descripcion, "descripción");
+        String idLimpio = id == null ? "" : id.trim();
+        String descripcionLimpia = FormatoTexto.formatear(descripcion);
+        Rack.validarDatos(idLimpio, descripcionLimpia);
         if (repositorio.buscar(Rack.class, idLimpio) != null) {
             throw new IllegalArgumentException("Ya existe un rack con ese id.");
         }
@@ -177,8 +183,9 @@ public class Servicio {
     }
 
     public void editarRack(String id, String descripcion) {
-        String idLimpio = requerido(id, "id");
-        String descripcionLimpia = requerido(descripcion, "descripción");
+        String idLimpio = id == null ? "" : id.trim();
+        String descripcionLimpia = FormatoTexto.formatear(descripcion);
+        Rack.validarDatos(idLimpio, descripcionLimpia);
         ejecutarEnTransaccion(() -> {
             Rack rack = repositorio.buscar(Rack.class, idLimpio);
             if (rack == null) {
@@ -227,10 +234,9 @@ public class Servicio {
 
     public Copia agregarCopia(String id, String idLibro, String idRack,
                               double precio, TipoCopia tipo) {
-        String idLimpio = requerido(id, "id");
-        validarPrecio(precio);
-        if (tipo == null) {
-            throw new IllegalArgumentException("El tipo de copia es obligatorio.");
+        String idLimpio = id == null ? "" : id.trim();
+        if (idLimpio.isEmpty()) {
+            throw new IllegalArgumentException("El campo id es obligatorio.");
         }
         if (repositorio.buscar(Copia.class, idLimpio) != null) {
             throw new IllegalArgumentException("Ya existe una copia con ese id.");
@@ -243,6 +249,7 @@ public class Servicio {
         if (rack == null) {
             throw new IllegalArgumentException("No existe el rack indicado.");
         }
+        Copia.validarDatos(idLimpio, libro, rack, precio, tipo, EstadoCopia.DISPONIBLE);
         Copia copia = new Copia(idLimpio, libro, rack, precio, tipo);
         return ejecutarEnTransaccion(() -> {
             libro.agregarCopia(copia);
@@ -253,18 +260,8 @@ public class Servicio {
 
     public void editarCopia(String id, String idLibro, String idRack,
                             double precio, TipoCopia tipo, EstadoCopia estado) {
-        String idLimpio = requerido(id, "id");
-        validarPrecio(precio);
-        if (tipo == null) {
-            throw new IllegalArgumentException("El tipo de copia es obligatorio.");
-        }
-        if (estado == null) {
-            throw new IllegalArgumentException("El estado de la copia es obligatorio.");
-        }
-        if (estado == EstadoCopia.PRESTADA) {
-            throw new IllegalArgumentException(
-                    "El estado Prestada se asigna automáticamente al registrar un préstamo.");
-        }
+        String idLimpio = id == null ? "" : id.trim();
+        Copia.validarEstadoEditable(estado);
         ejecutarEnTransaccion(() -> {
             Copia copia = repositorio.buscar(Copia.class, idLimpio);
             if (copia == null) {
@@ -283,6 +280,7 @@ public class Servicio {
             if (rack == null) {
                 throw new IllegalArgumentException("No existe el rack indicado.");
             }
+            Copia.validarDatos(idLimpio, libro, rack, precio, tipo, estado);
             Libro libroAnterior = copia.getLibro();
             if (libroAnterior != null && !libroAnterior.getId().equals(libro.getId())) {
                 libroAnterior.quitarCopia(copia);
@@ -330,12 +328,6 @@ public class Servicio {
         });
     }
 
-    private void validarPrecio(double precio) {
-        if (Double.isNaN(precio) || Double.isInfinite(precio) || precio <= 0) {
-            throw new IllegalArgumentException("El precio estimado debe ser mayor que cero.");
-        }
-    }
-
     // ------------------------------------------------------------------
     // Miembros (usuarios y bibliotecarios)
     // ------------------------------------------------------------------
@@ -359,10 +351,11 @@ public class Servicio {
 
     public Miembro agregarMiembro(String id, String clave, String nombre, String apellido,
                                   TipoMiembro tipo, EstadoMiembro estado) {
-        String idLimpio = requerido(id, "id");
-        String claveLimpia = requerido(clave, "clave");
-        String nombreLimpio = requerido(nombre, "nombre");
-        String apellidoLimpio = requerido(apellido, "apellido");
+        String idLimpio = id == null ? "" : id.trim();
+        String claveLimpia = clave == null ? "" : clave.trim();
+        String nombreLimpio = FormatoTexto.formatear(nombre);
+        String apellidoLimpio = FormatoTexto.formatear(apellido);
+        Miembro.validarDatos(idLimpio, claveLimpia, nombreLimpio, apellidoLimpio);
         if (tipo == null) {
             throw new IllegalArgumentException("El tipo de miembro es obligatorio.");
         }
@@ -384,13 +377,12 @@ public class Servicio {
 
     public void editarMiembro(String id, String clave, String nombre, String apellido,
                               EstadoMiembro estado) {
-        String idLimpio = requerido(id, "id");
-        String claveLimpia = requerido(clave, "clave");
-        String nombreLimpio = requerido(nombre, "nombre");
-        String apellidoLimpio = requerido(apellido, "apellido");
-        if (estado == null) {
-            throw new IllegalArgumentException("El estado del miembro es obligatorio.");
-        }
+        String idLimpio = id == null ? "" : id.trim();
+        String claveLimpia = clave == null ? "" : clave.trim();
+        String nombreLimpio = FormatoTexto.formatear(nombre);
+        String apellidoLimpio = FormatoTexto.formatear(apellido);
+        Miembro.validarDatos(idLimpio, claveLimpia, nombreLimpio, apellidoLimpio);
+        Miembro.validarEstado(estado);
         ejecutarEnTransaccion(() -> {
             Miembro miembro = repositorio.buscar(Miembro.class, idLimpio);
             if (miembro == null) {
@@ -478,8 +470,9 @@ public class Servicio {
             if (copia.esDeReferencia()) {
                 throw new IllegalArgumentException("Las copias de referencia no se pueden prestar.");
             }
-            Prestamo prestamo = new Prestamo(usuario, copia, hoy,
-                    hoy.plusDays(usuario.getMaximoDiasPrestamo()));
+            LocalDate vencimiento = hoy.plusDays(usuario.getMaximoDiasPrestamo());
+            Prestamo.validarDatos(usuario, copia, hoy, vencimiento);
+            Prestamo prestamo = new Prestamo(usuario, copia, hoy, vencimiento);
             copia.setEstado(EstadoCopia.PRESTADA);
             repositorio.insertar(prestamo);
             repositorio.modificar(copia);

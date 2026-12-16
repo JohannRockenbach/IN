@@ -136,7 +136,7 @@ src/test/java/edu/unam/servicios/ServicioTest.java   # 20 tests JUnit 5
 src/test/java/edu/unam/servicios/BibliotecaRegresionTest.java # 4 tests de regresión
 src/test/java/edu/unam/modelo/FormatoTextoTest.java # 3 tests de formato
 src/test/java/edu/unam/modelo/ValidacionesModeloTest.java # 4 tests de validaciones del modelo
-docs/diagrama-clases.md, docs/diagrama-clases.puml, docs/diagrama-clases.png
+docs/diagrama-clases.md, docs/diagrama-clases.drawio, docs/diagrama-clases.png
 ```
 
 Flujo de capas:

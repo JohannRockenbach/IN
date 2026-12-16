@@ -149,25 +149,5 @@ Vista (JavaFX) → Servicio (validaciones) → Repositorio (JPA) → Modelo (ent
 
 ![Diagrama de clases del sistema Biblioteca](docs/diagrama-clases.png)
 
-- `docs/diagrama-clases.drawio`: diagrama editable en draw.io / diagrams.net.
-- `docs/diagrama-clases.png`: vista previa exportada.
-- `docs/diagrama-clases.md`: notas de diseño y criterios del modelo.
-- `docs/documentacion-tecnica.pdf`: documentación técnica completa del proyecto.
-- Copias en la carpeta superior: `../Diagrama de Clases - Biblioteca.drawio`,
-  `../Diagrama de Clases - Biblioteca.png` y
-  `../Documentación Completa y Mejorada del Proyecto - Biblioteca.pdf`.
 
-El diagrama final unifica el tipo de los ids (`String` para ids de negocio),
-centraliza la búsqueda en el servicio, evita datos duplicados entre `Copia` y
-`Prestamo`, incluye `REFERENCIA` como tipo de copia y separa las operaciones de
-gestión en la capa de servicio.
 
-## Notas de diseño
-
-- `Prestamo` es la fuente única de fechas, titular y vencimiento; `Copia` solo
-  mantiene su estado operativo.
-- Las reglas de dominio viven en las entidades (`estaActivo`, `estaVencido`,
-  `diasRetraso`, `calcularMulta`, `puedePrestarse`) y se aplican desde `Servicio`.
-- Se puede inyectar un `Clock` en `Servicio` para pruebas deterministas de
-  vencimientos y multas.
-- La gestión de pagos de multas no se implementa por indicación de la consigna.

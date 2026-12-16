@@ -147,11 +147,15 @@ Vista (JavaFX) → Servicio (validaciones) → Repositorio (JPA) → Modelo (ent
 
 ## Diagrama de clases
 
+![Diagrama de clases del sistema Biblioteca](docs/diagrama-clases.png)
+
 - `docs/diagrama-clases.drawio`: diagrama editable en draw.io / diagrams.net.
 - `docs/diagrama-clases.png`: vista previa exportada.
 - `docs/diagrama-clases.md`: notas de diseño y criterios del modelo.
-- Copias en la carpeta superior: `../Diagrama de Clases - Biblioteca.drawio` y
-  `../Diagrama de Clases - Biblioteca.png`.
+- `docs/documentacion-tecnica.pdf`: documentación técnica completa del proyecto.
+- Copias en la carpeta superior: `../Diagrama de Clases - Biblioteca.drawio`,
+  `../Diagrama de Clases - Biblioteca.png` y
+  `../Documentación Completa y Mejorada del Proyecto - Biblioteca.pdf`.
 
 El diagrama final unifica el tipo de los ids (`String` para ids de negocio),
 centraliza la búsqueda en el servicio, evita datos duplicados entre `Copia` y

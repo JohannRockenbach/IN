@@ -12,7 +12,7 @@ persistencia en base de datos mediante ORM.
 | Lenguaje | Java 17+ (probado con JDK 22) |
 | Interfaz gráfica | JavaFX 21 |
 | Persistencia | JPA + Hibernate 6.5 |
-| Base de datos | SQLite (permitida por la consigna; no requiere servidor) |
+| Base de datos | SQLite |
 | Build | Maven 3.8+ |
 | Pruebas | JUnit 5 |
 
